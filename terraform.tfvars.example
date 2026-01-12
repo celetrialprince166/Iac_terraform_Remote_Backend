@@ -1,0 +1,48 @@
+# =============================================================================
+# TERRAFORM VARIABLES TEMPLATE
+# =============================================================================
+# This is a template file showing required and optional variables.
+# Copy this file to terraform.tfvars and customize the values.
+#
+# USAGE:
+#   cp terraform.tfvars.example terraform.tfvars
+#   # Edit terraform.tfvars with your actual values
+#   terraform plan
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# REQUIRED VARIABLES
+# -----------------------------------------------------------------------------
+# These variables MUST be set before running terraform apply
+
+# Your public IP address in CIDR notation (required for SSH access)
+# Get your IP: curl ifconfig.me
+# Then add /32 for single IP: "203.0.113.25/32"
+operator_ip = "YOUR_IP_ADDRESS/32"  # CHANGE THIS!
+
+# -----------------------------------------------------------------------------
+# OPTIONAL VARIABLES (uncomment to override defaults)
+# -----------------------------------------------------------------------------
+
+# Project name used for resource naming (default: "iac")
+# project_name = "my-project"
+
+# AWS region for deployment (default: "eu-west-1")
+# region = "us-east-1"
+
+# VPC CIDR block (default: "10.0.0.0/16")
+# vpc_cidr_block = "10.0.0.0/16"
+
+# Public subnet CIDR block (default: "10.0.1.0/24")
+# subnet_cidr_block = "10.0.1.0/24"
+
+# Availability zone (default: "eu-west-1a")
+# availability_zone = "eu-west-1a"
+
+# =============================================================================
+# SECURITY REMINDER
+# =============================================================================
+# ⚠️  NEVER commit terraform.tfvars to Git!
+# ⚠️  It's already in .gitignore to prevent accidental commits
+# ⚠️  Only commit this .example file (which has no real values)
+# =============================================================================

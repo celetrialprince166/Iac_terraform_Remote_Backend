@@ -1,0 +1,45 @@
+---
+description: Guardrails for IaC with Terraform (AWS, remote backend, VPC+EC2)
+globs:
+  - "*.tf"
+  - "*.tfvars"
+  - "terraform.tfvars.example"
+  - ".terraform.lock.hcl"
+alwaysApply: true
+---
+
+# Terraform IaC Rules
+
+- Prefer Terraform v1.5+; pin `required_version` and provider versions.
+- Run `terraform fmt` and `terraform validate` before planning/applying.
+- Keep state remote only: use S3 backend with versioning + DynamoDB locking; never fall back to local state.
+- Do not hardcode credentials or secrets; source via environment/CLI profile; never commit sensitive values.
+- Require tagging on AWS resources (e.g., Name, Project, Env, Owner); keep names and tags consistent and lowercase with hyphens.
+- Isolate modules: root for environment wiring; child modules for VPC/network, security groups, compute, backend bootstrap.
+- Keep variables typed with descriptions and sane defaults; avoid `variable "foo" {}` without type/desc.
+- Outputs must be limited to non-sensitive values; mark secrets as `sensitive = true` and avoid logging them.
+
+## Project-Specific Requirements
+
+- Backend: S3 bucket (versioning on) + DynamoDB table (state locking) are mandatory before `terraform init`; block plan/apply if backend not configured.
+- Network: single VPC with a public subnet, Internet Gateway, route to 0.0.0.0/0 via IGW.
+- Security Group: allow SSH 22 only from the operator's IP; HTTP 80 from 0.0.0.0/0; deny everything else inbound; allow all egress.
+- Compute: one `t2.micro` EC2 in the public subnet; associate public IP; use latest Amazon Linux 2/2023 AMI via data source; user data optional but must be idempotent.
+- Naming: align resource names/IDs with `project-env-component` (e.g., `iac-dev-vpc`, `iac-dev-ec2`).
+- Provider: use `aws_region` variable with sensible default; prefer `us-east-1`/`us-west-2` for free tier unless specified.
+- Lock files: commit `.terraform.lock.hcl`; never commit `.terraform/` or state files; ensure `.gitignore` covers state backups and crash logs.
+- Plans: store sample plan/apply/destroy outputs or screenshots as evidence per deliverables.
+
+## Backend Bootstrap (one-time)
+
+- Create a minimal `backend-bootstrap` module or script that provisions: S3 bucket with `versioning = true`, AES-256/SSE-KMS encryption, bucket policy restricting to principals in account; DynamoDB table with `LockID` string hash key; server-side encryption enabled.
+- Enable bucket lifecycle to transition/delete old state versions only if policy allows (keep at least 30 days unless instructed otherwise).
+- Block public access on the bucket; no ACLs; use bucket policy, not ACLs.
+
+## Quality + Safety
+
+- Prefer data sources for AMIs and caller identity; avoid hardcoded ARNs/IDs where possible.
+- Use `lifecycle { prevent_destroy = true }` only when justified; avoid blanket use.
+- Use `depends_on` sparingly; model dependencies through references.
+- When destroying, confirm backend still points to the shared state to avoid orphaned resources.
+- Document in `README.md`: architecture, variables (types/defaults), apply/destroy steps, and backend details (bucket/table names, region).
