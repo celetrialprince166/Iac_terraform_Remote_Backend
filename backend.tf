@@ -42,7 +42,7 @@ terraform {
     # Prevents concurrent state modifications by different users/processes
     # Table must have partition key named "LockID" (String type)
     # ---------------------------------------------------------------------------
-    dynamodb_table = "terraform-state-locks"     # CHANGE THIS
+    dynamodb_table = "terraform-state-locks"     
 
     # ---------------------------------------------------------------------------
     # Security Configuration

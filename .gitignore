@@ -86,6 +86,7 @@ override.tf.json
 # IDE and Editor Files
 # -----------------------------------------------------------------------------
 # IDE-specific files (keep in global gitignore, but listed here for completeness)
+.cursor/
 .vscode/
 .idea/
 *.iml

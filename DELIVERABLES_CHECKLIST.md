@@ -217,15 +217,13 @@ Before submitting, verify:
 ## 📊 Evidence Summary
 
 ### Proof of Backend Configuration
-- Location: S3 bucket `__________________` (fill in your bucket name)
-- Region: `__________________`
-- DynamoDB table: `__________________`
+- Location: S3 bucket `terraform-state-iac-project-12345` 
+- Region: `eu-west-1`
+- DynamoDB table: `terraform-state-locks`
 - Screenshot files: `screenshots/s3-bucket.png`, `screenshots/dynamodb-table.png`
 
 ### Proof of Infrastructure Deployment
-- EC2 Instance ID: `__________________`
-- Public IP: `__________________`
-- Region: `__________________`
+
 - Screenshot files: `screenshots/ec2-console.png`, `screenshots/ssh-connection.png`
 
 ### Proof of Successful Operations
@@ -235,15 +233,7 @@ Before submitting, verify:
 
 ---
 
-## 📝 Notes
 
-Add any additional notes about your implementation:
-
-```
-(Your notes here)
-```
-
----
 
 ## ✅ Sign-off
 
@@ -266,7 +256,6 @@ List any documentation or resources you referenced:
 - [ ] AWS Free Tier Documentation
 - [ ] Project README.md
 - [ ] Cursor Rules (terraform-iac.mdc)
-- [ ] Other: _________________
 
 ---
 
