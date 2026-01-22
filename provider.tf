@@ -13,7 +13,7 @@ terraform {
   # versions, preventing issues from version differences. This is especially
   # important for CI/CD pipelines where consistency is critical.
   # ---------------------------------------------------------------------------
-  required_version = ">= 1.0.0"
+  required_version = ">= 1.5.0"
 
   # ---------------------------------------------------------------------------
   # PROVIDER VERSION CONSTRAINTS
@@ -69,9 +69,10 @@ provider "aws" {
   # ---------------------------------------------------------------------------
   default_tags {
     tags = {
-      Project     = var.project_name # Identifies which project owns the resource
-      Environment = "dev"            # Environment identifier (dev/staging/prod)
-      ManagedBy   = "Terraform"      # Indicates Infrastructure as Code tool
+      Project     = var.project_name  # Identifies which project owns the resource
+      Environment = var.environment   # Environment identifier (dev/staging/prod)
+      Owner       = var.owner         # Resource owner (person/team)
+      ManagedBy   = "Terraform"       # Indicates Infrastructure as Code tool
     }
   }
 }

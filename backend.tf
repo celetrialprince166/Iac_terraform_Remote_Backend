@@ -18,7 +18,6 @@
 # See backend-bootstrap/ directory for automated setup scripts.
 # =============================================================================
 
-# IMPORTANT: Uncomment and configure this block AFTER creating backend resources
 # The backend block cannot use variables, so values must be hardcoded or passed via:
 #   - Backend config file: terraform init -backend-config=backend.hcl
 #   - Command-line flags: terraform init -backend-config="bucket=my-bucket"
@@ -32,7 +31,7 @@ terraform {
     # key: Path to state file within the bucket (use environment-specific paths)
     # region: AWS region where the S3 bucket was created
     # ---------------------------------------------------------------------------
-    bucket = "terraform-state-iac-project-12345"  # CHANGE THIS
+    bucket = "terraform-state-iac-project-12345"  
     key    = "iac/terraform.tfstate"             # State file path in bucket
     region = "eu-west-1"                         # Must match bucket region
 
