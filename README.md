@@ -52,6 +52,12 @@ To replace the default local state, I configured a remote backend:
 
 I created a **Bash bootstrap script** (`scripts/bootstrap-backend.sh`) to provision these prerequisites—this is the industry-standard approach that avoids the chicken-and-egg problem.
 
+### 🏗️ Architecture Diagram
+
+*High-level AWS architecture mirroring the Terraform codebase (VPC + public subnet + IGW + route table + security group + single EC2 web server, plus S3/DynamoDB remote state).*
+
+![Architecture Diagram](screenshots/archdiagram.png)
+
 ---
 
 ## 📁 3. Project Structure

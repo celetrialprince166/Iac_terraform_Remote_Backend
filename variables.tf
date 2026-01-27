@@ -115,7 +115,7 @@ variable "availability_zone" {
 variable "operator_ip" {
   description = "IP address allowed to SSH into EC2 instance (CIDR notation, e.g., 203.0.113.25/32). Use /32 for single IP."
   type        = string
-  default     = "0.0.0.0/0"
+  default     = "196.61.44.164/32"
 
   # validation {
   #   condition     = can(cidrhost(var.operator_ip, 0)) && tonumber(split("/", var.operator_ip)[1]) == 32
