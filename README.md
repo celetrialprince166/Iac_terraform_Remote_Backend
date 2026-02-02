@@ -6,7 +6,7 @@
 
 ---
 
-## 📌 1. Project Objective
+## 1. Project Objective
 
 The objective of this project is to use **Terraform** to define and deploy foundational AWS infrastructure using Infrastructure as Code (IaC) principles. This includes configuring a **remote backend** in Amazon S3 with **DynamoDB state locking** to ensure team collaboration and state integrity.
 
@@ -21,11 +21,11 @@ The project demonstrates:
 
 ---
 
-## 🛠️ 2. Task Definition & Approach
+## 2. Task Definition and Approach
 
 I followed the assignment instructions to build a complete infrastructure stack using a **modular architecture**. Here is the breakdown of the implementation:
 
-### 🔹 Infrastructure Components Defined
+### Infrastructure Components Defined
 
 #### Module: VPC (`modules/vpc/`)
 1.  **VPC**: Created a custom Virtual Private Cloud (`10.0.0.0/16`) to isolate resources.
@@ -52,7 +52,7 @@ To replace the default local state, I configured a remote backend:
 
 I created a **Bash bootstrap script** (`scripts/bootstrap-backend.sh`) to provision these prerequisites—this is the industry-standard approach that avoids the chicken-and-egg problem.
 
-### 🏗️ Architecture Diagram
+### Architecture Diagram
 
 *High-level AWS architecture mirroring the Terraform codebase (VPC + public subnet + IGW + route table + security group + single EC2 web server, plus S3/DynamoDB remote state).*
 
@@ -60,7 +60,7 @@ I created a **Bash bootstrap script** (`scripts/bootstrap-backend.sh`) to provis
 
 ---
 
-## 📁 3. Project Structure
+## 3. Project Structure
 
 ```
 Iac_terraform/
@@ -100,7 +100,7 @@ Iac_terraform/
 
 ---
 
-## 🚀 4. Usage Instructions
+## 4. Usage Instructions
 
 ### Prerequisites
 *   Terraform v1.5+
@@ -157,16 +157,16 @@ terraform destroy
 
 ---
 
-## 📸 5. Evidence of Execution
+## 5. Evidence of Execution
 
-### ✅ 5.1 Terraform Plan
+### 5.1 Terraform Plan
 *Snapshot showing the resource plan before application.*
 
 ![Terraform Plan](screenshots/terraform-plan.png)
 
 ---
 
-### ✅ 5.2 Terraform Apply (Success)
+### 5.2 Terraform Apply (Success)
 *Snapshot showing successful creation of resources.*
 
 ![Terraform Apply](screenshots/terraform-apply.png)
@@ -174,7 +174,7 @@ terraform destroy
 
 ---
 
-### ✅ 5.3 AWS Console: EC2 Instance
+### 5.3 AWS Console: EC2 Instance
 
 
 ![EC2 Console](screenshots/ec2-console.png)
@@ -182,7 +182,7 @@ terraform destroy
 
 ---
 
-### ✅ 5.4 S3 Backend & DynamoDB Lock
+### 5.4 S3 Backend and DynamoDB Lock
 *Evidence of the remote state configuration.*
 
 **S3 Bucket (State File):**
@@ -198,7 +198,7 @@ terraform destroy
 
 ---
 
-## 💡 6. Lessons Learned
+## 6. Lessons Learned
 
 *   **State Locking**: I learned how DynamoDB prevents race conditions by locking the state file during operations.
 *   **Security Groups**: Importance of restricting SSH access to a specific IP rather than opening it to `0.0.0.0/0`.
@@ -209,7 +209,7 @@ terraform destroy
 
 ---
 
-## 📦 7. Submission Content
+## 7. Submission Content
 
 | Item | Description |
 |------|-------------|
